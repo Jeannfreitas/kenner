@@ -1,0 +1,28 @@
+VERSAO SIMPLIFICADA - SEM BANCO DE DADOS E SEM EXPRESS
+
+O projeto usa arquivos estáticos para a loja e duas funções serverless da Vercel:
+- /api/health: verifica se a função está ativa.
+- /api/charges: cria a cobrança PIX na LevantPay.
+- /api/charges/:id: consulta o status diretamente na LevantPay.
+
+Não usa Neon, MySQL, SQLite, JSON local ou servidor Express.
+
+CONFIGURACAO NA VERCEL
+1. Importe/substitua os arquivos deste projeto no repositório GitHub.
+2. Em Settings > Environment Variables, crie:
+   Key: LEVANTPAY_API_KEY
+   Value: sua chave secreta da LevantPay
+   Environment: Production (e Preview se desejar testar previews)
+3. Salve e faça um novo deploy.
+4. Teste primeiro: https://SEU-DOMINIO.vercel.app/api/health
+   Deve retornar JSON com ok:true.
+5. Abra a página do produto e teste a criação de PIX.
+
+PRECO
+O servidor define R$ 10,99 por unidade (1099 centavos). O valor enviado pelo navegador não é usado para definir a cobrança.
+
+LIMITACAO DESTA VERSAO
+Sem banco de dados, não há histórico local de pedidos nem persistência própria. A consulta de pagamento é feita diretamente na API LevantPay usando o ID da cobrança. O funcionamento real depende da chave válida e dos endpoints/credenciais ativos da LevantPay.
+
+SEGURANCA
+Nunca coloque LEVANTPAY_API_KEY no JavaScript do navegador, em HTML público ou no GitHub. Se a chave antiga foi exposta, revogue-a e gere outra.
